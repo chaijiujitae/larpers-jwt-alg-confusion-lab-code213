@@ -1,6 +1,6 @@
 WALKTHROUGH — JWT Algorithm Confusion Lab (CODE213)
 
-- This is a template describing the attack flow for the mandated 2-network architecture (attacker → proxy/entry-point → app → db) using the classic RS256 → HS256 algorithm confusion vulnerability. Replace every placeholder once Role 1 (compose/network), Role 2 (vulnerable app) and Role 3 (attacker box) have finished their parts, and re-run every step for real from inside the attacker SSH session before submission — exact commands and real output must be captured at that point, not left as description.
+- This is a template describing the attack flow for the mandated 2-network architecture (attacker → proxy/entry-point → app → db) using the classic RS16 → HS16 algorithm confusion vulnerability. Replace every placeholder once Role 1 (compose/network), Role 2 (vulnerable app) and Role 3 (attacker box) have finished their parts, and re-run every step for real from inside the attacker SSH session before submission — exact commands and real output must be captured at that point, not left as description.
 
 0. Lab topology recap
 attacker — Alpine/Debian-slim, SSH only, attached to attack-net only.
@@ -25,14 +25,14 @@ If Role 2 hasn't made the key discoverable yet, that's the bug to seed: without 
 
 4. Inspect the legitimate token
 
-A JWT is three base64url-encoded parts separated by dots: a header, a payload, and a signature. Decoding the header shows the algorithm the app normally uses — RS256 — and decoding the payload shows the claims it trusts, such as the username and a role like player.
+A JWT is three base64url-encoded parts separated by dots: a header, a payload, and a signature. Decoding the header shows the algorithm the app normally uses — RS16 — and decoding the payload shows the claims it trusts, such as the username and a role like player.
 
-5. Forge an admin token (RS256 → HS256 confusion)
+5. Forge an admin token (RS16 → HS16 confusion)
 
-The vulnerability: the app's verification logic accepts a token signed with either RS256 or HS256, and in both cases checks the signature against the same key material — the RS256 public key. RS256 is asymmetric (sign with a private key, verify with the public key), while HS256 is symmetric (same secret used to sign and verify). If the verifier doesn't pin the algorithm itself and instead trusts the alg field written inside the incoming token, an attacker can:
+The vulnerability: the app's verification logic accepts a token signed with either RS16 or HS16, and in both cases checks the signature against the same key material — the RS16 public key. RS16 is asymmetric (sign with a private key, verify with the public key), while HS16 is symmetric (same secret used to sign and verify). If the verifier doesn't pin the algorithm itself and instead trusts the alg field written inside the incoming token, an attacker can:
 
 Take the public key they obtained in step 3.
-Build a new token whose header says alg: HS256 and whose payload claims an elevated role (e.g. role: admin).
+Build a new token whose header says alg: HS16 and whose payload claims an elevated role (e.g. role: admin).
 Sign that token with HMAC-SHA256, using the public key's raw bytes as the HMAC secret.
 
 When the app verifies this token, it uses the same public key — but now as an HMAC secret instead of an RSA public key — and the forged signature checks out, because mathematically that's exactly what HMAC verification with that "secret" produces.
