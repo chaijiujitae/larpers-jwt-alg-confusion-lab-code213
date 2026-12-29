@@ -17,7 +17,7 @@ From inside attacker, a direct attempt to reach app or db (by name or by their i
 
 3. Recon on the app through the proxy
 
-The player explores what proxy exposes: the login flow, and any place where the app's RS256 public key is discoverable — for example a JWKS-style endpoint, a .pem file left reachable, a verbose error message, or a leftover backup/config file. This public key is not secret by design (that's the whole point of asymmetric signing), but it becomes dangerous here because of how the app later uses it.
+The player explores what proxy exposes: the login flow, and any place where the app's RS16 public key is discoverable — for example a JWKS-style endpoint, a .pem file left reachable, a verbose error message, or a leftover backup/config file. This public key is not secret by design (that's the whole point of asymmetric signing), but it becomes dangerous here because of how the app later uses it.
 
 A normal login also returns a legitimate JWT, which the player keeps for the next step.
 
@@ -47,7 +47,7 @@ The admin-only endpoint returns the hidden flag, in the form CODE213{...}.
 
 8. Root cause
 
-app verifies incoming JWTs by trusting the alg field embedded in the token instead of pinning a single expected algorithm server-side, and it reuses the RS256 public key as if it could also safely serve as an HMAC secret. Since the public key is not secret, anyone who can read it can forge arbitrarily-signed tokens.
+app verifies incoming JWTs by trusting the alg field embedded in the token instead of pinning a single expected algorithm server-side, and it reuses the RS16 public key as if it could also safely serve as an HMAC secret. Since the public key is not secret, anyone who can read it can forge arbitrarily-signed tokens.
 
 9. Remediation (goes in README.md "How to Fix")
 Pin the expected algorithm explicitly on the server side — never let the token's own header decide which verification method is used.
