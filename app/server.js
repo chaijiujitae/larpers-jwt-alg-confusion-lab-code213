@@ -24,7 +24,7 @@ users.push({
 const { Pool } = pg
 const pool = new Pool({
   host: "db", // nom du service db dans le fichier .yaml
-  user: "postgres",
+  user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: "banque"
 })
