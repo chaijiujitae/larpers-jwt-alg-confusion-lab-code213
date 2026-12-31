@@ -2,6 +2,7 @@ services:
   attacker:
     build: ./attacker
     ports:
+<<<<<<< HEAD
       - "127.0.0.1:3000:22"
     networks:
       - attack-net
@@ -83,3 +84,6 @@ networks:
 
 volumes:
   dbdata:
+=======
+      - "127.0.0.1:3000:22"
+>>>>>>> origin/feature/attacker-box
