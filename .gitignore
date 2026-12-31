@@ -1,5 +1,8 @@
 .env
 node_modules
+<<<<<<< HEAD
 *.pem
 *.key
 *.log
+=======
+>>>>>>> origin/feature/vulnerable-target
