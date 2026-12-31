@@ -1,9 +1,7 @@
 services:
-<<<<<<< HEAD
   attacker:
     build: ./attacker
     ports:
-<<<<<<< HEAD
       - "127.0.0.1:3000:22"
     networks:
       - attack-net
@@ -70,20 +68,10 @@ services:
       - dbdata:/var/lib/postgresql/data
     networks:
       - internal-net
-=======
-  db:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: banque
-    volumes:
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
->>>>>>> origin/feature/vulnerable-target
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
       retries: 5
-<<<<<<< HEAD
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
@@ -95,15 +83,3 @@ networks:
 
 volumes:
   dbdata:
-=======
-      - "127.0.0.1:3000:22"
->>>>>>> origin/feature/attacker-box
-=======
-
-  app:
-    build: ./app
-    environment:
-      DB_PASSWORD: ${POSTGRES_PASSWORD}
-    ports:
-      - "127.0.0.1:3000:3000"
->>>>>>> origin/feature/vulnerable-target
