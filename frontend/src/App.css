@@ -1,0 +1,1001 @@
+/* ===== Banque 213 — feuille de style ===== */
+:root {
+  --navy: #0a1836;
+  --blue: #1b3bbf;
+  --blue-deep: #122a86;
+  --gold: #f6c343;
+  --gold-soft: #ffd873;
+  --ink: #0c1a3f;
+  --muted: #5a6690;
+  --line: #dfe6f5;
+  --tint: #eaf0fb;
+  --tint-2: #f4f7fe;
+  --white: #ffffff;
+  --radius: 18px;
+  --shadow: 0 20px 45px rgba(10, 24, 68, 0.10);
+  --shadow-lg: 0 45px 90px rgba(5, 12, 50, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--tint);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* ===== Menu du haut ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 6%;
+  background: rgba(255, 255, 255, 0.55);
+  /* header un peu transparent */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 20px rgba(10, 24, 68, 0.04);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+header a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+header nav a:hover {
+  color: var(--blue);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+
+.logo::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--gold), #e0a400);
+  box-shadow: 0 4px 10px rgba(246, 195, 67, 0.5);
+}
+
+/* ===== Boutons ===== */
+.bouton {
+  display: inline-block;
+  padding: 13px 26px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(246, 195, 67, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bouton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(246, 195, 67, 0.55);
+}
+
+.lien-clair {
+  color: var(--white);
+  margin-left: 22px;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.lien-clair:hover {
+  opacity: 1;
+}
+
+/* ===== 1. Grande zone (hero) ===== */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  padding: 100px 6% 120px;
+  /* MODIFIE : photo d'Abdeslam en fond, voile sombre a gauche pour lire le texte */
+  background:
+    linear-gradient(90deg, rgba(10, 24, 68, 0.92) 0%, rgba(10, 24, 68, 0.55) 55%, rgba(10, 24, 68, 0.20) 100%),
+    url("/abdeslam.jpeg") center 35% / cover no-repeat;
+  color: var(--white);
+}
+
+.texte {
+  flex: 1 1 380px;
+  max-width: 580px;
+  color: var(--white);
+}
+
+h1 {
+  font-size: clamp(40px, 5.5vw, 76px);
+  font-weight: 800;
+}
+
+/* titre en blanc + ombre pour rester lisible par-dessus la photo */
+.texte h1 {
+  color: var(--white);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.texte p {
+  max-width: 460px;
+  margin: 24px 0 34px;
+  font-size: 19px;
+  color: #eaf0ff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.apercu {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+  padding-bottom: 70px;
+}
+
+.ecran {
+  padding: 30px;
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.ecran p {
+  margin: 0;
+}
+
+.petit {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.solde {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-top: 4px;
+}
+
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.solde+.ligne {
+  margin-top: 18px;
+}
+
+.ligne:last-child {
+  padding-bottom: 50px;
+}
+
+.plus {
+  color: #0b9b63;
+}
+
+.carte-bancaire {
+  position: absolute;
+  right: -20px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 250px;
+  height: 155px;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--gold), #e0a400);
+  color: var(--navy);
+  box-shadow: 0 22px 45px rgba(5, 12, 50, 0.45);
+  transform: rotate(-6deg);
+  transition: transform 0.3s;
+}
+
+.carte-bancaire:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.carte-nom {
+  font-weight: 800;
+}
+
+.numero {
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.puce {
+  width: 38px;
+  height: 27px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #d8ac1a, #7a5f00);
+}
+
+/* ===== 2. Services ===== */
+section {
+  padding: 100px 6%;
+}
+
+.titre {
+  max-width: 820px;
+  margin-bottom: 48px;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 20px;
+}
+
+.case {
+  padding: 36px;
+  border-radius: 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.case:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(10, 24, 68, 0.16);
+}
+
+.case h3 {
+  font-size: 26px;
+}
+
+.case p {
+  margin: 12px 0 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.grande {
+  grid-row: span 2;
+}
+
+.jaune {
+  background: linear-gradient(160deg, var(--gold-soft), var(--gold));
+  border: none;
+}
+
+.jaune p {
+  color: var(--ink);
+}
+
+.sombre {
+  background: linear-gradient(160deg, var(--blue), var(--navy));
+  color: var(--white);
+  border: none;
+}
+
+.sombre p {
+  color: #cdd7f5;
+}
+
+.barres {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 230px;
+  margin-top: 34px;
+}
+
+.barre {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex: 1;
+  padding-bottom: 8px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.h1 {
+  height: 45%;
+}
+
+.h2 {
+  height: 65%;
+}
+
+.h3 {
+  height: 35%;
+}
+
+.h4 {
+  height: 80%;
+}
+
+.h5 {
+  height: 100%;
+}
+
+.h6 {
+  height: 70%;
+}
+
+.h7 {
+  height: 25%;
+}
+
+/* ===== 3. Étapes ===== */
+.etapes {
+  background: var(--white);
+}
+
+.liste-etapes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.liste-etapes>div {
+  padding: 32px;
+  background: var(--tint-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.liste-etapes h3 {
+  font-size: 22px;
+}
+
+.liste-etapes p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.chiffre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--blue), var(--blue-deep));
+  color: var(--white);
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba(27, 59, 191, 0.35);
+}
+
+/* ===== 4. Dernier appel ===== */
+.appel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin: 0 6% 90px;
+  padding: 64px;
+  border-radius: 28px;
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(246, 195, 67, 0.22), transparent 60%),
+    linear-gradient(160deg, var(--blue), var(--navy));
+  color: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.appel h2 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+/* ===== Pages Connexion et Inscription ===== */
+.page-formulaire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 88vh;
+  background: var(--white);
+}
+
+.page-formulaire::before {
+  content: "Banque 213\A\A Votre argent,\A en toute sécurité.";
+  white-space: pre-line;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8%;
+  background:
+    radial-gradient(600px 400px at 20% 0%, rgba(246, 195, 67, 0.20), transparent 60%),
+    linear-gradient(160deg, var(--blue), var(--navy));
+  color: var(--white);
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+form {
+  align-self: center;
+  justify-self: center;
+  width: 420px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 46px;
+  border-top: 5px solid var(--gold);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+form h2 {
+  margin-bottom: 22px;
+  font-size: 32px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+input {
+  padding: 14px;
+  margin-bottom: 14px;
+  border: 1px solid #cdd6ef;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(27, 59, 191, 0.15);
+}
+
+form .bouton {
+  margin-top: 8px;
+  text-align: center;
+}
+
+form p {
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+form::after {
+  content: "Espace client sécurisé";
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== Bas de page ===== */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 56px 6%;
+  background: var(--navy);
+  color: var(--white);
+}
+
+footer p {
+  margin: 8px 0 0;
+  color: #bcc7ee;
+}
+
+footer a {
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+footer a:hover {
+  opacity: 1;
+}
+
+.footer-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* ===== Téléphone ===== */
+@media (max-width: 760px) {
+  nav {
+    gap: 14px;
+  }
+
+  header .bouton {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  main {
+    padding: 60px 6% 80px;
+  }
+
+  .lien-clair {
+    display: block;
+    margin: 20px 0 0;
+  }
+
+  .carte-bancaire {
+    right: 0;
+  }
+
+  section {
+    padding: 64px 6%;
+  }
+
+  .grille,
+  .liste-etapes {
+    grid-template-columns: 1fr;
+  }
+
+  .appel {
+    padding: 40px;
+  }
+
+  header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .page-formulaire {
+    grid-template-columns: 1fr;
+    background: linear-gradient(160deg, var(--blue), var(--navy));
+    padding: 40px 20px;
+  }
+
+  .page-formulaire::before {
+    display: none;
+  }
+}
+
+/* ===== Animations ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.texte {
+  animation: apparition 0.7s ease both;
+}
+
+.apercu {
+  animation: apparition 0.7s ease 0.15s both;
+}
+
+.titre {
+  animation: apparition 0.6s ease both;
+}
+
+.case,
+.liste-etapes>div {
+  animation: fondu 0.9s ease both;
+}
+
+@keyframes flotter {
+
+  0%,
+  100% {
+    transform: rotate(-6deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-6deg) translateY(-8px);
+  }
+}
+
+.carte-bancaire {
+  animation: flotter 5s ease-in-out infinite;
+}
+
+@keyframes pousser {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.barre {
+  transform-origin: bottom;
+  animation: pousser 0.8s ease both;
+}
+
+.barre:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.barre:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.barre:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.barre:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+.barre:nth-child(5) {
+  animation-delay: 0.33s;
+}
+
+.barre:nth-child(6) {
+  animation-delay: 0.40s;
+}
+
+.barre:nth-child(7) {
+  animation-delay: 0.47s;
+}
+
+header nav a:not(.bouton) {
+  position: relative;
+}
+
+header nav a:not(.bouton)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: var(--blue);
+  transition: width 0.25s;
+}
+
+header nav a:not(.bouton):hover::after {
+  width: 100%;
+}
+
+.bouton:active {
+  transform: translateY(0) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===== Page Compte (tableau de bord) ===== */
+.tableau-bord {
+  min-height: 82vh;
+  padding: 50px 6%;
+  background: var(--tint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.tableau-bord .ecran {
+  width: 480px;
+  max-width: 100%;
+}
+
+.tableau-bord .ligne:last-child {
+  padding-bottom: 14px;
+}
+
+.tableau-bord .petit:last-of-type {
+  margin-top: 16px;
+}
+
+.bloc-admin {
+  width: 480px;
+  max-width: 100%;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--navy), #040d26);
+  color: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.bloc-admin h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.bloc-admin p {
+  margin: 0 0 18px;
+  color: #c3cdf0;
+}
+
+.flag {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(246, 195, 67, 0.15);
+  border: 1px dashed var(--gold);
+  color: var(--gold-soft);
+  font-family: ui-monospace, Consolas, monospace;
+  word-break: break-all;
+  text-align: center;
+  /* le flag centre dans sa boite */
+}
+
+/* ===== Liste de tous les comptes (espace admin) ===== */
+.liste-comptes {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compte-row {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr 1.4fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+
+.compte-row span {
+  color: #cdd7f5;
+}
+
+.compte-row .role {
+  color: var(--gold-soft);
+  font-weight: 700;
+}
+
+.compte-row code {
+  font-family: ui-monospace, Consolas, monospace;
+  color: #fff;
+  word-break: break-all;
+}
+
+.compte-row.entete {
+  background: transparent;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.compte-row.entete span {
+  color: #8b97c4;
+}
+
+/* ========================================================= */
+/* ===== AJOUTS (côtés blancs, chiffres, pubs) ============= */
+/* ========================================================= */
+
+/* Correction des bandes blanches : Vite enferme le site dans #root (1280px centré) */
+body {
+  display: block;
+  place-items: normal;
+}
+
+#root {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* Bande "chiffres clés" */
+.confiance {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 56px 6%;
+  background: linear-gradient(160deg, var(--blue), var(--navy));
+  color: var(--white);
+  text-align: center;
+}
+
+.stat b {
+  display: block;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  color: var(--gold-soft);
+}
+
+.stat span {
+  font-size: 15px;
+  color: #cdd7f5;
+}
+
+/* Section "Nos offres" (les pubs) */
+.offres {
+  background: var(--tint-2);
+}
+
+.pubs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.pub {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pub:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(10, 24, 68, 0.16);
+}
+
+.pub-haut {
+  padding: 28px;
+  color: var(--white);
+}
+
+.pub-haut small {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  opacity: 0.92;
+}
+
+.pub-haut h3 {
+  font-size: 24px;
+  margin-top: 6px;
+}
+
+.pub-corps {
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.pub-corps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.pub-prix {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pub-prix b {
+  display: block;
+  font-size: 26px;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.pub .bouton {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.pub-bleu {
+  background: linear-gradient(160deg, var(--blue), var(--blue-deep));
+}
+
+.pub-or {
+  background: linear-gradient(160deg, var(--gold), #e0a400);
+}
+
+.pub-or small,
+.pub-or h3 {
+  color: var(--navy);
+}
+
+.pub-nuit {
+  background: linear-gradient(160deg, var(--navy), #040d26);
+}
+
+/* Téléphone : nouvelles bandes sur moins de colonnes */
+@media (max-width: 760px) {
+  .confiance {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pubs {
+    grid-template-columns: 1fr;
+  }
+}
